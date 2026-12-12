@@ -95,9 +95,12 @@ stderr:read_start(function(_, data)
 end)
 
 local function wait_for(predicate, what)
-  assert(vim.wait(1800, function()
-    return failure or predicate()
-  end, 1), "timed out: " .. what)
+  assert(
+    vim.wait(1800, function()
+      return failure or predicate()
+    end, 1),
+    "timed out: " .. what
+  )
   assert(not failure, failure)
 end
 
@@ -172,22 +175,28 @@ local function screen(lnum, col, win)
 end
 
 local function fixture(lines)
-  lua([[
+  lua(
+    [[
     vim.api.nvim_buf_set_lines(0, 0, -1, false, ...)
     vim.api.nvim_win_set_cursor(0, { 1, 0 })
     vim.cmd("normal! zt")
     vim.cmd("redraw!")
-  ]], lines)
+  ]],
+    lines
+  )
 end
 
 local function run()
   rpc("nvim_ui_attach", 80, 16, { ext_linegrid = true, rgb = true })
-  lua([[
+  lua(
+    [[
     vim.g.mapleader = " "
     vim.opt.runtimepath:prepend(...)
     require("patto").setup()
     vim.api.nvim_set_hl(0, "PattoLabel", { fg = 0xab1234, bg = 0xffffff })
-  ]], uv.cwd())
+  ]],
+    uv.cwd()
+  )
 
   fixture({ "origin alpha bravo" })
   local alpha, bravo = screen(1, 8), screen(1, 14)
@@ -329,8 +338,12 @@ local function run()
   end
   table.sort(timings)
   table.sort(jump_timings)
-  print(("UI integration passed; input-to-label-flush p95 %.2f ms, editor-side jump/redraw p95 %.2f ms (80x16, 20 samples)")
-    :format(timings[19], jump_timings[19]))
+  print(
+    ("UI integration passed; input-to-label-flush p95 %.2f ms, editor-side jump/redraw p95 %.2f ms (80x16, 20 samples)"):format(
+      timings[19],
+      jump_timings[19]
+    )
+  )
 end
 
 local ok, err = xpcall(run, debug.traceback)
