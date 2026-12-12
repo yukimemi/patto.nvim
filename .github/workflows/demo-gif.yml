@@ -33,7 +33,8 @@ jobs:
             size=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x /out/demo.gif)
             distinct=$(ffmpeg -v error -xerror -i /out/demo.gif -f framemd5 - | grep -v "^#" | cut -d, -f6 | sort -u | wc -l)
             printf "Verified GIF: %s, %s distinct frames\n" "$size" "$distinct"
-            test "$size" = 1000x440 && test "$distinct" -ge 7
+            test "$size" = 1000x440
+            test "$distinct" -ge 7
             test "$(head -c6 /out/demo.gif)" = GIF89a
           '
       - uses: actions/upload-artifact@v7.0.2
