@@ -6,6 +6,8 @@
 
 Press a key to label the words you can see, then press a label to jump. No search query needed.
 
+![Patto jumps to a word, across splits, and to a character](assets/demo.gif)
+
 ## Install
 
 Requires Neovim 0.12 or later.
@@ -62,3 +64,5 @@ From the plugin directory:
 ```sh
 nvim -u NONE -l scripts/run_tests.lua tests/test_ui.lua
 ```
+
+Run [Regenerate demo GIF](https://github.com/yukimemi/patto.nvim/actions/workflows/demo-gif.yml) on `main` to record a fresh GIF and open a PR with the result.
