@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="patto.nvim" width="400"></p>
+
 # patto.nvim
 
 > See it. Tap it. Land.
@@ -6,13 +8,29 @@ Press a key to label the words you can see, then press a label to jump. No searc
 
 ## Install
 
-Requires Neovim 0.12 or later. Add the plugin directory to `runtimepath` with your plugin manager, or try the local checkout without changing your configuration:
+Requires Neovim 0.12 or later.
+
+With [rvpm](https://github.com/yukimemi/rvpm) 3.48.0 or later:
+
+```sh
+rvpm add yukimemi/patto.nvim --no-lazy --no-ai --setup '{}'
+```
+
+Or in `config.toml`:
+
+```toml
+[[plugins]]
+url = "https://github.com/yukimemi/patto.nvim"
+setup = { main = "patto", opts = {} }
+```
+
+The `setup` entry installs the default mappings. Don't also call `setup()` in a hook.
+
+With another plugin manager, add the plugin to `runtimepath` and call `require("patto").setup()`. To try a local checkout without changing your configuration:
 
 ```sh
 nvim --cmd "set runtimepath^=~/src/github.com/yukimemi/patto.nvim" -c "lua require('patto').setup()"
 ```
-
-Once it is on `runtimepath`, add `require("patto").setup()` to your config.
 
 ## Default Normal-mode keys
 
