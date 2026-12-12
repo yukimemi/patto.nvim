@@ -42,5 +42,5 @@ For custom mappings, use `require("patto").jump`, `jump_all`, or `jump_char` as 
 From the plugin directory:
 
 ```sh
-nvim --headless -u NONE -l tests/ui.lua
+nvim -u NONE -l scripts/run_tests.lua tests/test_ui.lua
 ```
