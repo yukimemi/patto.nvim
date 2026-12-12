@@ -1,0 +1,46 @@
+# patto.nvim
+
+> See it. Tap it. Land.
+
+Press a key to label the words you can see, then press a label to jump. No search query needed.
+
+## Install
+
+Requires Neovim 0.12 or later. Add the plugin directory to `runtimepath` with your plugin manager, or try the local checkout without changing your configuration:
+
+```sh
+nvim --cmd "set runtimepath^=~/src/github.com/yukimemi/patto.nvim" -c "lua require('patto').setup()"
+```
+
+Once it is on `runtimepath`, add `require("patto").setup()` to your config.
+
+## Default Normal-mode keys
+
+| Key | Action |
+| --- | --- |
+| `s` | Label visible word starts in the current window. |
+| `<leader>s` | Label word starts across the current tab's splits, excluding floating windows. Choosing a label also focuses its window. |
+| `S` | Read one literal, case-sensitive character, then label its visible occurrences in the current window. |
+| `<Esc>` | Cancel without moving the cursor or changing focus. |
+
+Nearby targets get one-key labels; other targets get two-key labels where they fit. Both keys are shown from the start. Split mode shares one set of labels and gives each split with candidates a one-key label while slots last. Closed folds and horizontally clipped word starts are skipped. Word matching uses the buffer's `iskeyword`.
+
+`setup()` replaces the normal `s` and `S` keys. Change or disable any mapping:
+
+```lua
+require("patto").setup({
+  jump = "<leader>j",
+  jump_all = "<leader>J",
+  jump_char = false,
+})
+```
+
+For custom mappings, use `require("patto").jump`, `jump_all`, or `jump_char` as the callback. Set the `PattoLabel` highlight group to customize label colors.
+
+## Tests
+
+From the plugin directory:
+
+```sh
+nvim --headless -u NONE -l tests/ui.lua
+```
