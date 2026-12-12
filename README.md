@@ -26,10 +26,10 @@ setup = {}
 
 With `setup = {}`, rvpm detects the `patto` module and calls `setup()` to install the default mappings. Don't also call `setup()` in a hook.
 
-With another plugin manager, add the plugin to `runtimepath` and call `require("patto").setup()`. To try a local checkout without changing your configuration:
+Or with [lazy.nvim](https://github.com/folke/lazy.nvim):
 
-```sh
-nvim --cmd "set runtimepath^=~/src/github.com/yukimemi/patto.nvim" -c "lua require('patto').setup()"
+```lua
+{ "yukimemi/patto.nvim", opts = {} }
 ```
 
 ## Default Normal-mode keys
