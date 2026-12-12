@@ -21,10 +21,10 @@ Or in `config.toml`:
 ```toml
 [[plugins]]
 url = "https://github.com/yukimemi/patto.nvim"
-setup = { main = "patto", opts = {} }
+setup = {}
 ```
 
-The `setup` entry installs the default mappings. Don't also call `setup()` in a hook.
+With `setup = {}`, rvpm detects the `patto` module and calls `setup()` to install the default mappings. Don't also call `setup()` in a hook.
 
 With another plugin manager, add the plugin to `runtimepath` and call `require("patto").setup()`. To try a local checkout without changing your configuration:
 
