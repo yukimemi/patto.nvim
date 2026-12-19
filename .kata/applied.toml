@@ -1,14 +1,14 @@
 preset = "github.com/yukimemi/pj-presets:nvim"
-applied_at = "2026-12-12T09:33:54.1197794Z"
+applied_at = "2026-12-19T03:25:10.046988275Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
-rev = "2bfeb32ed9befa8f3c410ed29a3954ee286d19e8"
+rev = "4fc461379b7539f24276364805781838b92258a2"
 version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-nvim"
-rev = "493ced1fdab13069245cd4ec3c5d208e7241e27f"
+rev = "d64207fc08a35490f2a8a7f71ade6b3dcc84a460"
 version = "0.2.0"
 
 [files.".agents/skills/renri/SKILL.md"]
@@ -27,7 +27,7 @@ content_hash = "486c974de88903113ed99b4e643432b7050e88f1031276f5263e8da7b43fe11e
 content_hash = "6d380d1ecc2f882c2011429d548a6f3c774b74f0c757d884453e4667172acc2a"
 
 [files.".github/workflows/apm-bump.yml"]
-content_hash = "0a0c9c6b744b1fe50665481a003c5b595922e2c811428b6cb35bfb8e79434c15"
+content_hash = "6516f45e93710c8a3178c88560d6467a384a8afae73b2ae27e2664ae07af2410"
 
 [files.".github/workflows/auto-tag.yml"]
 content_hash = "022fbfe1cb9f3bf6a8589a908f4ed43ca3fc40f8011d472291c11dea96d0af3c"
