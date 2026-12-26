@@ -8,7 +8,6 @@ local mark = {
   priority = 1000,
   virt_text = { { "", "PattoLabel" } },
   virt_text_pos = "overlay",
-  virt_text_hide = true,
 }
 local active
 
@@ -130,6 +129,8 @@ local function jump(all, char)
   end
 
   local windows, by_key = label_targets(targets, all)
+  local mode = api.nvim_get_mode().mode
+  mark.virt_text_hide = mode ~= "v" and mode ~= "V" and mode ~= "\22"
   active = windows
   redraw(windows)
   local ok, target = pcall(select_target, by_key)

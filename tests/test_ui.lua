@@ -218,6 +218,15 @@ local function run()
 
   fixture({ "origin alpha bravo" })
   local alpha, bravo = screen(1, 8), screen(1, 14)
+  for _, case in ipairs({ { "v", "gs", "v" }, { "V", "gs", "V" }, { "<C-V>", "gza", "\22" } }) do
+    labels_after(case[1] .. "$" .. case[2])
+    clear_after(assert(label_at(alpha.row, alpha.col), "label missing inside the Visual selection"))
+    expect(cursor(), { 1, 7 })
+    expect(lua([[return vim.fn.mode()]]), case[3])
+    expect(lua([[local p = vim.fn.getpos("v"); return { p[2], p[3] }]]), { 1, 1 })
+    input("<Esc>0")
+    expect(cursor(), { 1, 0 })
+  end
   labels_after("s")
   expect(label_at(alpha.row, alpha.col), "a")
   expect(label_at(bravo.row, bravo.col), "s")
