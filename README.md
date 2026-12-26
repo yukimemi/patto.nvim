@@ -55,6 +55,8 @@ require("patto").setup({
 })
 ```
 
+Set `visual_mode = true` in `setup()` to use the same `jump` and `jump_char` keys in Visual mode. For example, with the default keys, press `v`, then `s` and a label to extend the selection to that word start. Use `V` for linewise selection. `visual_mode` defaults to `false`, leaving Visual mappings alone. `jump_all` stays Normal-mode only.
+
 For custom mappings, use `require("patto").jump`, `jump_all`, or `jump_char` as the callback. Set the `PattoLabel` highlight group to customize label colors.
 
 ## Tests
