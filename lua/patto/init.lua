@@ -8,7 +8,6 @@ local mark = {
   priority = 1000,
   virt_text = { { "", "PattoLabel" } },
   virt_text_pos = "overlay",
-  virt_text_hide = true,
 }
 local active
 
@@ -130,6 +129,8 @@ local function jump(all, char)
   end
 
   local windows, by_key = label_targets(targets, all)
+  local mode = api.nvim_get_mode().mode
+  mark.virt_text_hide = mode ~= "v" and mode ~= "V" and mode ~= "\22"
   active = windows
   redraw(windows)
   local ok, target = pcall(select_target, by_key)
@@ -166,15 +167,16 @@ end
 
 function M.setup(opts)
   opts = opts or {}
-  local function map(name, default, action, desc)
+  local function map(name, default, action, desc, visual)
     local lhs = opts[name]
     if lhs ~= false then
-      vim.keymap.set("n", lhs or default, action, { desc = desc, nowait = true })
+      local modes = visual and opts.visual_mode == true and { "n", "x" } or "n"
+      vim.keymap.set(modes, lhs or default, action, { desc = desc, nowait = true })
     end
   end
-  map("jump", "s", M.jump, "Patto: Jump to word")
+  map("jump", "s", M.jump, "Patto: Jump to word", true)
   map("jump_all", "<leader>s", M.jump_all, "Patto: Jump across splits")
-  map("jump_char", "S", M.jump_char, "Patto: Jump to character")
+  map("jump_char", "S", M.jump_char, "Patto: Jump to character", true)
 end
 
 return M

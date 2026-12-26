@@ -198,8 +198,35 @@ local function run()
     uv.cwd()
   )
 
+  expect(lua([[return vim.fn.maparg("s", "x")]]), "")
+  lua([[require("patto").setup({ visual_mode = false, jump = "gs" })]])
+  expect(lua([[return vim.fn.maparg("gs", "x")]]), "")
+  lua([[require("patto").setup({ visual_mode = true, jump = "gs", jump_char = "gz" })]])
+  expect(lua([[return vim.fn.maparg("<leader>s", "x")]]), "")
+
+  for _, case in ipairs({ { "v", "gs" }, { "V", "gzb" } }) do
+    fixture({ "origin", "", "bravo" })
+    local destination = screen(3, 1)
+    labels_after(case[1] .. case[2])
+    clear_after(assert(label_at(destination.row, destination.col)))
+    expect(cursor(), { 3, 0 })
+    expect(lua([[return vim.fn.mode()]]), case[1])
+    expect(lua([[local p = vim.fn.getpos("v"); return { p[2], p[3] }]]), { 1, 1 })
+    input("<Esc>")
+    expect(lua([[return vim.fn.mode()]]), "n")
+  end
+
   fixture({ "origin alpha bravo" })
   local alpha, bravo = screen(1, 8), screen(1, 14)
+  for _, case in ipairs({ { "v", "gs", "v" }, { "V", "gs", "V" }, { "<C-V>", "gza", "\22" } }) do
+    labels_after(case[1] .. "$" .. case[2])
+    clear_after(assert(label_at(alpha.row, alpha.col), "label missing inside the Visual selection"))
+    expect(cursor(), { 1, 7 })
+    expect(lua([[return vim.fn.mode()]]), case[3])
+    expect(lua([[local p = vim.fn.getpos("v"); return { p[2], p[3] }]]), { 1, 1 })
+    input("<Esc>0")
+    expect(cursor(), { 1, 0 })
+  end
   labels_after("s")
   expect(label_at(alpha.row, alpha.col), "a")
   expect(label_at(bravo.row, bravo.col), "s")
